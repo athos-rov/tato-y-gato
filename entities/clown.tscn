@@ -1,0 +1,56 @@
+[gd_scene load_steps=12 format=3 uid="uid://d3t3r2vo06n4d"]
+
+[ext_resource type="Script" uid="uid://b56op82ciik7h" path="res://scripts/clown.gd" id="1_yh7hj"]
+[ext_resource type="PackedScene" uid="uid://cy08oiebnof0m" path="res://scripts/state_base/state_machine.tscn" id="2_vp6bb"]
+[ext_resource type="Script" uid="uid://cfjf06kb8l0qr" path="res://scripts/clown_states/clown_state_idle.gd" id="3_vp6bb"]
+[ext_resource type="Script" uid="uid://bmsf8l5v52prj" path="res://scripts/clown_states/clown_state_running.gd" id="4_5vv8x"]
+[ext_resource type="Script" uid="uid://lqvdgqwin0qx" path="res://scripts/clown_states/clown_state_jump.gd" id="5_ar1mq"]
+[ext_resource type="Script" uid="uid://d4g8qtttfjhcx" path="res://scripts/clown_states/clown_state_dash.gd" id="6_l4bfw"]
+[ext_resource type="Script" uid="uid://dlw7jcusbyced" path="res://scripts/clown_states/clown_state_falling.gd" id="6_vogbk"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5vv8x"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_10i3w"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_vogbk"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ar1mq"]
+margin = 0.0
+
+[node name="Clown" type="CharacterBody3D"]
+script = ExtResource("1_yh7hj")
+speed = 3.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_5vv8x")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_10i3w")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstance3D"]
+transform = Transform3D(0.5, 0, 0, 0, 0.2, 0, 0, 0, 0.5, -0.0339333, 0.562383, 0.319219)
+mesh = SubResource("BoxMesh_vogbk")
+skeleton = NodePath("../..")
+
+[node name="CoyoteTime" type="ShapeCast3D" parent="."]
+transform = Transform3D(2.3, 0, 0, 0, 0.4, 0, 0, 0, 2.3, 0, 0, 0)
+shape = SubResource("CylinderShape3D_ar1mq")
+collide_with_areas = true
+
+[node name="StateMachine" parent="." node_paths=PackedStringArray("default_state") instance=ExtResource("2_vp6bb")]
+default_state = NodePath("ClownStateIdle")
+
+[node name="ClownStateIdle" type="Node" parent="StateMachine"]
+script = ExtResource("3_vp6bb")
+
+[node name="ClownStateRunning" type="Node" parent="StateMachine"]
+script = ExtResource("4_5vv8x")
+
+[node name="ClownStateJump" type="Node" parent="StateMachine"]
+script = ExtResource("5_ar1mq")
+
+[node name="ClownStateDash" type="Node" parent="StateMachine"]
+script = ExtResource("6_l4bfw")
+
+[node name="ClownStateFalling" type="Node" parent="StateMachine"]
+script = ExtResource("6_vogbk")

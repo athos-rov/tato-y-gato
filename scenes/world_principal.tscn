@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://blrir28n123rc"]
+
+[ext_resource type="PackedScene" uid="uid://d3t3r2vo06n4d" path="res://entities/clown.tscn" id="1_o60du"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o60du"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_o60du"]
+
+[node name="WorldPrincipal" type="Node3D"]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.63335, 5.42073)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+transform = Transform3D(10, 0, 0, 0, 1, 0, 0, 0, 10, 0, 0.00827575, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0365243, 0.0700312, -0.00637317)
+shape = SubResource("BoxShape3D_o60du")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+mesh = SubResource("BoxMesh_o60du")
+skeleton = NodePath("")
+
+[node name="Clown" parent="." instance=ExtResource("1_o60du")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0876217, 2.4075, 0.254208)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.30256, 2.94929)
